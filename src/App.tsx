@@ -8,6 +8,8 @@ import {
   Star,
   X,
 } from 'lucide-react'
+import StarBorder from '../@/components/StarBorder'
+import CustomCursor from './components/CustomCursor'
 import DriftWall, { type DriftWallItem } from './components/DriftWall'
 
 function InstagramIcon({ size = 24 }: { size?: number }) {
@@ -30,6 +32,9 @@ function FacebookIcon({ size = 24 }: { size?: number }) {
 
 const phoneHref = 'tel:+447557144395'
 const phoneDisplay = '+44 7557 144395'
+const secondaryPhoneHref = 'tel:+441417764366'
+const secondaryPhoneDisplay = '+44 141 776 4366'
+const freshaUrl = 'https://www.fresha.com/en-GB/a/the-old-school-kirkintilloch-113-cowgate-9emiolzh/booking'
 const address = '113 Cowgate, Kirkintilloch, Glasgow G66 1JD, United Kingdom'
 const mapsAddress = encodeURIComponent(address)
 const currentDay = new Intl.DateTimeFormat('en-US', { weekday: 'long' }).format(new Date())
@@ -90,19 +95,45 @@ function App() {
 
   return (
     <div className="site-shell">
+      <CustomCursor />
       <header className="site-header">
-        <a className="brand" href="#home" aria-label="The Old School Barbershop home" onClick={closeMenu}>
-          <img src="/images/gallery/main/old-logo.png" alt="" className="brand-mark" />
-          <span><strong>The Old School</strong><small>BARBERSHOP</small></span>
-        </a>
-
-        <nav className="desktop-nav" aria-label="Primary navigation">
-          {navItems.map(([label, id]) => <a key={id} href={`#${id}`}>{label}</a>)}
+        <nav className="desktop-nav desktop-nav-left" aria-label="Primary navigation, left group">
+          <StarBorder
+            as="a"
+            className="header-booking"
+            href={freshaUrl}
+            target="_blank"
+            rel="noreferrer"
+            color="#EAB308"
+            trailColor="#EAB308"
+            duration={5}
+            trailLength={0.55}
+            glow={0.5}
+            stars={2}
+            radius={15}
+            thickness={1}
+            theme="dark"
+            backgroundColor="#111111"
+            textColor="#EAB308"
+            borderColor="#B89A62"
+            hover="lap"
+          >
+            Book an Appointment
+          </StarBorder>
+          {navItems.slice(0, 3).map(([label, id]) => <a key={id} href={`#${id}`}>{label}</a>)}
         </nav>
 
-        <a className="header-call" href={phoneHref}>
-          <Phone size={16} aria-hidden="true" /><span>Call to Book</span>
+        <a className="brand" href="#home" aria-label="The Old School Barbershop home" onClick={closeMenu}>
+          <img
+            src="/images/gallery/main/old-logo.png"
+            alt="The Old School Barbershop"
+            className="brand-mark"
+          />
         </a>
+
+        <nav className="desktop-nav desktop-nav-right" aria-label="Primary navigation, right group">
+          {navItems.slice(3).map(([label, id]) => <a key={id} href={`#${id}`}>{label}</a>)}
+        </nav>
 
         <button
           className="menu-button"
@@ -121,20 +152,86 @@ function App() {
           <a className="mobile-call" href={phoneHref} onClick={closeMenu}>
             <Phone size={18} aria-hidden="true" />Call to Book
           </a>
+          <StarBorder
+            as="a"
+            className="mobile-booking"
+            href={freshaUrl}
+            target="_blank"
+            rel="noreferrer"
+            onClick={closeMenu}
+            color="#EAB308"
+            trailColor="#EAB308"
+            duration={5}
+            trailLength={0.55}
+            glow={0.5}
+            stars={2}
+            radius={15}
+            thickness={1}
+            theme="dark"
+            backgroundColor="#111111"
+            textColor="#EAB308"
+            borderColor="#B89A62"
+            hover="lap"
+          >
+            Book an Appointment
+          </StarBorder>
         </nav>
       </header>
 
       <main>
-        <section id="home" className="hero-section" aria-labelledby="hero-heading">
+        <section id="home" className="hero-section" aria-label="Home">
           <img className="hero-image" src="/images/gallery/main/old-head1.png" alt="The Old School Barbershop storefront on Cowgate in Kirkintilloch" />
           <div className="hero-shade" />
           <div className="hero-content">
-            <p className="hero-established">Established 2015 · Walk-ins Welcome</p>
-            <h1 id="hero-heading">Traditional barbering.<br /><em>Timeless style.</em></h1>
+            <img
+              className="hero-brand-image"
+              src="/images/gallery/main/olsschool-barber-transparent.png"
+              alt="Classic Gentleman's Barber"
+            />
             <p className="hero-copy">Quality cuts, exceptional customer service and style in the heart of Kirkintilloch.</p>
             <div className="hero-actions">
-              <a className="button button-gold" href={phoneHref}><Phone size={18} aria-hidden="true" />Call to Book</a>
-              <a className="button button-ghost" href="#location"><Navigation size={18} aria-hidden="true" />Find Us</a>
+              <StarBorder
+                as="a"
+                className="button button-gold"
+                href={freshaUrl}
+                target="_blank"
+                rel="noreferrer"
+                color="#EAB308"
+                trailColor="#EAB308"
+                duration={5}
+                trailLength={0.55}
+                glow={0.5}
+                stars={2}
+                radius={15}
+                thickness={1}
+                theme="dark"
+                backgroundColor="#B89A62"
+                textColor="#111111"
+                borderColor="#B89A62"
+                hover="lap"
+              >
+                Book Now
+              </StarBorder>
+              <StarBorder
+                as="a"
+                className="button button-ghost"
+                href="#location"
+                color="#EAB308"
+                trailColor="#EAB308"
+                duration={5}
+                trailLength={0.55}
+                glow={0.5}
+                stars={2}
+                radius={15}
+                thickness={1}
+                theme="dark"
+                backgroundColor="#1C1C1C"
+                textColor="#F3EFE6"
+                borderColor="#B89A62"
+                hover="lap"
+              >
+                <Navigation size={18} aria-hidden="true" />Find Us
+              </StarBorder>
             </div>
           </div>
           <div className="hero-index" aria-hidden="true"><span>THE OLD SCHOOL</span><span>BARBERSHOP</span></div>
@@ -142,17 +239,21 @@ function App() {
 
         <section id="about" className="about-section section">
           <div className="about-copy reveal">
-            <p className="section-kicker">About the shop</p>
-            <h2>Tradition with a sharp edge.</h2>
-            <p className="about-lead">The Old School Barbershop is an award-winning traditional barbershop in the heart of Kirkintilloch, known for quality cuts, customer service and style.</p>
+            <p className="section-detail">Established 2015</p>
+            <h1 id="hero-heading" className="about-heading">CLASSIC GENTLEMANS <em>BARBER</em></h1>
+            <p className="about-lead">The Old School Barbershop is a multi award-winning traditional barbershop in the heart of Kirkintilloch, known for quality cuts, customer service and style.</p>
             <a className="text-link" href="#location">Visit the shop <ArrowRight size={17} aria-hidden="true" /></a>
           </div>
         </section>
 
         <section id="hours" className="hours-section section" aria-labelledby="hours-heading">
           <div className="hours-heading reveal">
-            <p className="section-kicker">Come by</p>
-            <h2 id="hours-heading">Opening hours</h2>
+            <h2 id="hours-heading">Hours</h2>
+            <p className="section-detail">Walk-ins Welcome</p>
+            <div className="hours-phones" aria-label="Telephone numbers">
+              <a href={secondaryPhoneHref}><Phone size={16} aria-hidden="true" />{secondaryPhoneDisplay}</a>
+              <a href={phoneHref}><Phone size={16} aria-hidden="true" />{phoneDisplay}</a>
+            </div>
           </div>
           <div className="hours-list reveal" role="list">
             {hours.map(([day, time, isOpen]) => (
@@ -164,10 +265,38 @@ function App() {
           </div>
         </section>
 
+        <section id="services" className="booking-section section" aria-labelledby="services-heading">
+          <div className="booking-copy reveal">
+            <h2 id="services-heading">Appointments</h2>
+            <p>View availability and book your appointment through Fresha.</p>
+          </div>
+          <StarBorder
+            as="a"
+            className="button button-gold booking-button"
+            href={freshaUrl}
+            target="_blank"
+            rel="noreferrer"
+            color="#EAB308"
+            trailColor="#EAB308"
+            duration={5}
+            trailLength={0.55}
+            glow={0.5}
+            stars={2}
+            radius={15}
+            thickness={1}
+            theme="dark"
+            backgroundColor="#B89A62"
+            textColor="#111111"
+            borderColor="#B89A62"
+            hover="lap"
+          >
+            Book an Appointment
+          </StarBorder>
+        </section>
+
         <section id="gallery" className="gallery-section section" aria-labelledby="gallery-heading">
           <div className="gallery-heading reveal">
-            <div><p className="section-kicker">Inside the shop</p><h2 id="gallery-heading">A real sense of place.</h2></div>
-            <p>Craft, conversation and character — captured in the shop.</p>
+            <h2 id="gallery-heading">The Old-School way.</h2>
           </div>
           <div className="gallery-wall-frame reveal">
             <DriftWall
@@ -195,7 +324,6 @@ function App() {
 
         <section id="reviews" className="reviews-section section" aria-labelledby="reviews-heading">
           <div className="reviews-heading reveal">
-            <p className="section-kicker">Word around town</p>
             <h2 id="reviews-heading">What our customers say</h2>
           </div>
           <div className="review-grid">
@@ -213,7 +341,6 @@ function App() {
 
         <section id="contact" className="contact-section" aria-labelledby="contact-heading">
           <div className="contact-copy reveal">
-            <p className="section-kicker">Get in touch</p>
             <h2 id="contact-heading">Find your chair.</h2>
             <div className="contact-details">
               <a href={phoneHref}><Phone size={20} aria-hidden="true" /><span><small>Telephone</small>{phoneDisplay}</span></a>
@@ -222,7 +349,28 @@ function App() {
               </a>
             </div>
             <div className="contact-actions">
-              <a className="button button-gold" href={phoneHref}><Phone size={18} aria-hidden="true" />Call to Book</a>
+              <StarBorder
+                as="a"
+                className="button button-gold"
+                href={freshaUrl}
+                target="_blank"
+                rel="noreferrer"
+                color="#EAB308"
+                trailColor="#EAB308"
+                duration={5}
+                trailLength={0.55}
+                glow={0.5}
+                stars={2}
+                radius={15}
+                thickness={1}
+                theme="dark"
+                backgroundColor="#B89A62"
+                textColor="#111111"
+                borderColor="#B89A62"
+                hover="lap"
+              >
+                Book an Appointment
+              </StarBorder>
               <div className="social-links" aria-label="Social media">
                 <a href="https://www.instagram.com/theoldschoolbarbershopglasgow/" target="_blank" rel="noreferrer" aria-label="Instagram"><InstagramIcon /></a>
                 <a href="https://www.facebook.com/theoldschoolglasgow" target="_blank" rel="noreferrer" aria-label="Facebook"><FacebookIcon /></a>
@@ -240,7 +388,35 @@ function App() {
       <footer className="site-footer">
         <div className="footer-brand"><img src="/images/gallery/main/old-logo.png" alt="" /><span><strong>The Old School Barbershop</strong><small>Kirkintilloch, Glasgow</small></span></div>
         <nav aria-label="Footer navigation">{navItems.map(([label, id]) => <a key={id} href={`#${id}`}>{label}</a>)}</nav>
-        <div className="footer-details"><a href={phoneHref}>{phoneDisplay}</a><span>{address}</span></div>
+        <div className="footer-details">
+          <a href={phoneHref}>{phoneDisplay}</a>
+          <a href={secondaryPhoneHref}>{secondaryPhoneDisplay}</a>
+          <span>{address}</span>
+        </div>
+        <div className="footer-booking">
+          <StarBorder
+            as="a"
+            className="button button-gold"
+            href={freshaUrl}
+            target="_blank"
+            rel="noreferrer"
+            color="#EAB308"
+            trailColor="#EAB308"
+            duration={5}
+            trailLength={0.55}
+            glow={0.5}
+            stars={2}
+            radius={15}
+            thickness={1}
+            theme="dark"
+            backgroundColor="#B89A62"
+            textColor="#111111"
+            borderColor="#B89A62"
+            hover="lap"
+          >
+            Book an Appointment
+          </StarBorder>
+        </div>
         <div className="footer-bottom"><span>© {currentYear} The Old School Barbershop</span><div><a href="https://www.instagram.com/theoldschoolbarbershopglasgow/" target="_blank" rel="noreferrer">Instagram</a><a href="https://www.facebook.com/theoldschoolglasgow" target="_blank" rel="noreferrer">Facebook</a></div></div>
       </footer>
 

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
+import { createPortal } from 'react-dom';
 import './DriftWall.css';
 
 export interface DriftWallItem {
@@ -403,30 +404,32 @@ const DriftWall = ({
           })}
         </div>
       </div>
-      {lightboxItem && (
-        <div
-          className="drift-wall-lightbox"
-          role="dialog"
-          aria-modal="true"
-          aria-label={lightboxItem.title ?? 'Gallery image'}
-          onClick={() => setLightboxItem(null)}
-        >
-          <button
-            type="button"
-            className="drift-wall-lightbox__close"
-            aria-label="Close image"
+      {lightboxItem &&
+        createPortal(
+          <div
+            className="drift-wall-lightbox"
+            role="dialog"
+            aria-modal="true"
+            aria-label={lightboxItem.title ?? 'Gallery image'}
             onClick={() => setLightboxItem(null)}
-            autoFocus
           >
-            Close
-          </button>
-          <img
-            src={lightboxItem.image}
-            alt={lightboxItem.title ?? 'Gallery image'}
-            onClick={(event) => event.stopPropagation()}
-          />
-        </div>
-      )}
+            <button
+              type="button"
+              className="drift-wall-lightbox__close"
+              aria-label="Close image"
+              onClick={() => setLightboxItem(null)}
+              autoFocus
+            >
+              Close
+            </button>
+            <img
+              src={lightboxItem.image}
+              alt={lightboxItem.title ?? 'Gallery image'}
+              onClick={(event) => event.stopPropagation()}
+            />
+          </div>,
+          document.body,
+        )}
     </>
   );
 };

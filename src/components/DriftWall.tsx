@@ -100,6 +100,7 @@ const DriftWall = ({
   const [activeId, setActiveId] = useState<string | null>(null);
   const activeIdRef = useRef<string | null>(null);
   const [reduced, setReduced] = useState(false);
+  const [lightboxItem, setLightboxItem] = useState<DriftWallItem | null>(null);
 
   useEffect(() => {
     setReduced(prefersReducedMotion());
@@ -108,6 +109,23 @@ const DriftWall = ({
     mq.addEventListener('change', onChange);
     return () => mq.removeEventListener('change', onChange);
   }, []);
+
+  useEffect(() => {
+    if (!lightboxItem) return;
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setLightboxItem(null);
+    };
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [lightboxItem]);
 
   const columnItems = useMemo<DriftWallItem[][]>(() => {
     const cols: DriftWallItem[][] = Array.from({ length: columns }, () => []);
@@ -329,7 +347,20 @@ const DriftWall = ({
       );
     }
     return (
-      <div key={id} tabIndex={0} role="button" aria-label={item.title ?? 'tile'} {...commonProps}>
+      <div
+        key={id}
+        tabIndex={0}
+        role="button"
+        aria-label={`Open ${item.title ?? 'gallery image'}`}
+        onClick={() => setLightboxItem(item)}
+        onKeyDown={(event) => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            setLightboxItem(item);
+          }
+        }}
+        {...commonProps}
+      >
         {inner}
       </div>
     );
@@ -338,39 +369,65 @@ const DriftWall = ({
   const rootClass = ['drift-wall', reduced ? 'drift-wall--reduced' : '', className].filter(Boolean).join(' ');
 
   return (
-    <div
-      ref={containerRef}
-      className={rootClass}
-      style={cssVars}
-      onPointerMove={handlePointerMove}
-      onPointerEnter={() => {
-        wallHoveredRef.current = true;
-      }}
-      onPointerLeave={handlePointerLeaveWall}
-      role="group"
-      aria-label="Drifting wall of tiles"
-    >
-      <div ref={planeRef} className="drift-wall__plane">
-        {columnItems.map((col, c) => {
-          const meta = columnMeta[c];
-          const copies = Array.from({ length: meta.copies });
-          return (
-            <div className="drift-wall__col" key={`col-${c}`}>
-              <div
-                className="drift-wall__track"
-                ref={el => {
-                  trackRefs.current[c] = el;
-                }}
-              >
-                {copies.map((_, copyIndex) =>
-                  col.map((item, itemIndex) => renderTile(item, `${c}-${copyIndex}-${itemIndex}`, c))
-                )}
+    <>
+      <div
+        ref={containerRef}
+        className={rootClass}
+        style={cssVars}
+        onPointerMove={handlePointerMove}
+        onPointerEnter={() => {
+          wallHoveredRef.current = true;
+        }}
+        onPointerLeave={handlePointerLeaveWall}
+        role="group"
+        aria-label="Drifting wall of tiles"
+      >
+        <div ref={planeRef} className="drift-wall__plane">
+          {columnItems.map((col, c) => {
+            const meta = columnMeta[c];
+            const copies = Array.from({ length: meta.copies });
+            return (
+              <div className="drift-wall__col" key={`col-${c}`}>
+                <div
+                  className="drift-wall__track"
+                  ref={el => {
+                    trackRefs.current[c] = el;
+                  }}
+                >
+                  {copies.map((_, copyIndex) =>
+                    col.map((item, itemIndex) => renderTile(item, `${c}-${copyIndex}-${itemIndex}`, c))
+                  )}
+                </div>
               </div>
-            </div>
-          );
-        })}
+            );
+          })}
+        </div>
       </div>
-    </div>
+      {lightboxItem && (
+        <div
+          className="drift-wall-lightbox"
+          role="dialog"
+          aria-modal="true"
+          aria-label={lightboxItem.title ?? 'Gallery image'}
+          onClick={() => setLightboxItem(null)}
+        >
+          <button
+            type="button"
+            className="drift-wall-lightbox__close"
+            aria-label="Close image"
+            onClick={() => setLightboxItem(null)}
+            autoFocus
+          >
+            Close
+          </button>
+          <img
+            src={lightboxItem.image}
+            alt={lightboxItem.title ?? 'Gallery image'}
+            onClick={(event) => event.stopPropagation()}
+          />
+        </div>
+      )}
+    </>
   );
 };
 

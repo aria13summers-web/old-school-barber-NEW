@@ -193,7 +193,10 @@ img { display: block; max-width: 100%; }
   .section { padding-inline: 20px; }
   .section h2 { font-size: 48px; }
   .about-section { min-height: 620px; background-attachment: scroll; background-position: 58% center; padding-top: 80px; padding-bottom: 80px; }
-  .about-lead { font-size: 26px; }
+  .about-copy { max-width: 100%; }
+  .about-heading { max-width: 100%; font-size: clamp(42px, 12vw, 56px); line-height: .88; overflow-wrap: normal; }
+  .about-heading em { display: block; }
+  .about-lead { max-width: 100%; font-size: 24px; line-height: 1.28; }
   .hours-section { grid-template-columns: 1fr; gap: 34px; padding-top: 70px; padding-bottom: 70px; }
   .hours-row { min-height: 62px; }
   .gallery-section { padding-top: 70px; padding-bottom: 70px; }
@@ -222,6 +225,8 @@ img { display: block; max-width: 100%; }
   .hero-actions { flex-direction: column; align-items: stretch; }
   .hero-actions .button { width: 100%; }
   .section h2 { font-size: 44px; }
+  .about-heading { font-size: 42px; line-height: .9; }
+  .about-lead { font-size: 22px; line-height: 1.28; }
   .gallery-wall-frame { height: 420px; }
   .contact-actions { align-items: stretch; }
   .contact-actions .button { flex: 1; }

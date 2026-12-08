@@ -1,8 +1,6 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import {
   ArrowRight,
-  ChevronLeft,
-  ChevronRight,
   MapPin,
   Menu,
   Navigation,
@@ -10,6 +8,7 @@ import {
   Star,
   X,
 } from 'lucide-react'
+import DriftWall, { type DriftWallItem } from './components/DriftWall'
 
 function InstagramIcon({ size = 24 }: { size?: number }) {
   return (
@@ -78,37 +77,22 @@ const reviews = [
   },
 ] as const
 
-const gallery = [
-  { src: '/images/old-slider-1.jpg', alt: 'Barber finishing a traditional haircut with a straight razor' },
-  { src: '/images/old-slider-2.jpg', alt: 'Barber using clippers during a haircut inside the shop' },
-  { src: '/images/old-slider-3.jpg', alt: 'A barber carefully combing and styling a client' },
-  { src: '/images/old-slider-5.jpg', alt: 'Barber presenting a finished haircut to a seated client' },
-  { src: '/images/old-slider-7.jpg', alt: 'A barber using a comb and scissors to finish a haircut' },
-  { src: '/images/old-slider-8.jpg', alt: 'Close view of the barber performing a traditional beard trim' },
-] as const
+const galleryNumbers = [1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 14, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25] as const
+const gallery: DriftWallItem[] = galleryNumbers.map((number) => ({
+  image: `/images/old-slider-${number}.jpg`,
+  title: `The Old School Barbershop gallery photograph ${number}`,
+}))
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
-  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null)
-
-  useEffect(() => {
-    document.body.style.overflow = lightboxIndex !== null ? 'hidden' : ''
-    return () => { document.body.style.overflow = '' }
-  }, [lightboxIndex])
 
   const closeMenu = () => setMenuOpen(false)
-  const showPrevious = () => setLightboxIndex((current) =>
-    current === null ? null : (current - 1 + gallery.length) % gallery.length,
-  )
-  const showNext = () => setLightboxIndex((current) =>
-    current === null ? null : (current + 1) % gallery.length,
-  )
 
   return (
     <div className="site-shell">
       <header className="site-header">
         <a className="brand" href="#home" aria-label="The Old School Barbershop home" onClick={closeMenu}>
-          <img src="/images/old-logo.png" alt="" className="brand-mark" />
+          <img src="/images/gallery/main/old-logo.png" alt="" className="brand-mark" />
           <span><strong>The Old School</strong><small>BARBERSHOP</small></span>
         </a>
 
@@ -142,7 +126,7 @@ function App() {
 
       <main>
         <section id="home" className="hero-section" aria-labelledby="hero-heading">
-          <img className="hero-image" src="/images/old-head1.png" alt="The Old School Barbershop storefront on Cowgate in Kirkintilloch" />
+          <img className="hero-image" src="/images/gallery/main/old-head1.png" alt="The Old School Barbershop storefront on Cowgate in Kirkintilloch" />
           <div className="hero-shade" />
           <div className="hero-content">
             <p className="hero-established">Established 2015 · Walk-ins Welcome</p>
@@ -157,10 +141,6 @@ function App() {
         </section>
 
         <section id="about" className="about-section section">
-          <div className="about-image-wrap reveal">
-            <img src="/images/old-head.jpg" alt="The Old School Barbershop team in traditional dress" loading="lazy" />
-            <div className="image-caption"><span>Est.</span><strong>2015</strong></div>
-          </div>
           <div className="about-copy reveal">
             <p className="section-kicker">About the shop</p>
             <h2>Tradition with a sharp edge.</h2>
@@ -189,12 +169,27 @@ function App() {
             <div><p className="section-kicker">Inside the shop</p><h2 id="gallery-heading">A real sense of place.</h2></div>
             <p>Craft, conversation and character — captured in the shop.</p>
           </div>
-          <div className="gallery-grid">
-            {gallery.map((image, index) => (
-              <button key={image.src} type="button" className={`gallery-item gallery-item-${index + 1}`} onClick={() => setLightboxIndex(index)} aria-label={`Open image: ${image.alt}`}>
-                <img src={image.src} alt={image.alt} loading="lazy" />
-              </button>
-            ))}
+          <div className="gallery-wall-frame reveal">
+            <DriftWall
+              items={gallery}
+              columns={4}
+              tileWidth={220}
+              tileHeight={200}
+              gap={12}
+              radius={10}
+              tilt={0}
+              turn={0}
+              variance={0.3}
+              parallax={0.3}
+              pauseOnHover
+              lift={52}
+              perspective={1350}
+              depth={150}
+              speed={30}
+              dim={0.85}
+              overlayColor="#94a3b8"
+              className="gallery-drift-wall"
+            />
           </div>
         </section>
 
@@ -243,7 +238,7 @@ function App() {
       </main>
 
       <footer className="site-footer">
-        <div className="footer-brand"><img src="/images/old-logo.png" alt="" /><span><strong>The Old School Barbershop</strong><small>Kirkintilloch, Glasgow</small></span></div>
+        <div className="footer-brand"><img src="/images/gallery/main/old-logo.png" alt="" /><span><strong>The Old School Barbershop</strong><small>Kirkintilloch, Glasgow</small></span></div>
         <nav aria-label="Footer navigation">{navItems.map(([label, id]) => <a key={id} href={`#${id}`}>{label}</a>)}</nav>
         <div className="footer-details"><a href={phoneHref}>{phoneDisplay}</a><span>{address}</span></div>
         <div className="footer-bottom"><span>© {currentYear} The Old School Barbershop</span><div><a href="https://www.instagram.com/theoldschoolbarbershopglasgow/" target="_blank" rel="noreferrer">Instagram</a><a href="https://www.facebook.com/theoldschoolglasgow" target="_blank" rel="noreferrer">Facebook</a></div></div>
@@ -251,14 +246,6 @@ function App() {
 
       <a className="floating-call" href={phoneHref} aria-label="Call The Old School Barbershop"><Phone size={20} aria-hidden="true" /></a>
 
-      {lightboxIndex !== null && (
-        <div className="lightbox" role="dialog" aria-modal="true" aria-label="Gallery image viewer" onClick={() => setLightboxIndex(null)}>
-          <button className="lightbox-close" type="button" aria-label="Close image viewer" onClick={() => setLightboxIndex(null)}><X aria-hidden="true" /></button>
-          <button className="lightbox-arrow lightbox-prev" type="button" aria-label="Previous image" onClick={(event) => { event.stopPropagation(); showPrevious() }}><ChevronLeft aria-hidden="true" /></button>
-          <img src={gallery[lightboxIndex].src} alt={gallery[lightboxIndex].alt} onClick={(event) => event.stopPropagation()} />
-          <button className="lightbox-arrow lightbox-next" type="button" aria-label="Next image" onClick={(event) => { event.stopPropagation(); showNext() }}><ChevronRight aria-hidden="true" /></button>
-        </div>
-      )}
     </div>
   )
 }
